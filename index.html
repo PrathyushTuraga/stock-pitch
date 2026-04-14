@@ -1,0 +1,2738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VRT | Vertiv Holdings — Equity Research</title>
+<meta name="description" content="Institutional-grade equity research on Vertiv Holdings Co (NYSE: VRT). DCF valuation, trading comps, scenario analysis, and thesis stress test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+:root {
+  --bg: #0a0c10;
+  --bg2: #10141a;
+  --bg3: #161b24;
+  --bg4: #1d2330;
+  --border: #252d3d;
+  --border2: #2e3848;
+  --text: #e8ecf4;
+  --text2: #9aa3b8;
+  --text3: #6b7592;
+  --accent: #3b82f6;
+  --accent2: #60a5fa;
+  --accent3: #1d4ed8;
+  --green: #10b981;
+  --green2: #34d399;
+  --red: #ef4444;
+  --red2: #f87171;
+  --amber: #f59e0b;
+  --amber2: #fbbf24;
+  --purple: #8b5cf6;
+  --font: 'Inter', -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', monospace;
+  --radius: 8px;
+  --radius2: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 12, 16, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 56px;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo svg { width: 32px; height: 32px; }
+
+.nav-ticker {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.nav-subtitle {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: var(--mono);
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+}
+
+.nav-links a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text3);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.15s;
+  letter-spacing: 0.03em;
+}
+
+.nav-links a:hover { color: var(--text); background: var(--bg3); }
+
+.nav-rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--mono);
+  letter-spacing: 0.05em;
+}
+
+.badge-hold { background: rgba(245,158,11,0.15); color: var(--amber2); border: 1px solid rgba(245,158,11,0.3); }
+.badge-buy { background: rgba(16,185,129,0.15); color: var(--green2); border: 1px solid rgba(16,185,129,0.3); }
+.badge-neutral { background: rgba(107,117,146,0.15); color: var(--text2); border: 1px solid var(--border2); }
+
+/* LAYOUT */
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+  letter-spacing: 0.1em;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.section-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: rgba(59,130,246,0.1);
+  color: var(--accent2);
+  font-family: var(--mono);
+}
+
+/* HERO / EXEC SUMMARY */
+.hero {
+  padding: 56px 0 48px;
+  border-bottom: 1px solid var(--border);
+  background: radial-gradient(ellipse at 20% 50%, rgba(59,130,246,0.04) 0%, transparent 60%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.hero-main {
+  grid-column: 1 / 3;
+}
+
+.hero-title {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+
+.hero-title span { color: var(--accent2); }
+
+.hero-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.hero-meta-item {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text3);
+}
+
+.hero-meta-item + .hero-meta-item::before {
+  content: "·";
+  margin-right: 8px;
+}
+
+.hero-thesis {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  max-width: 680px;
+}
+
+.hero-thesis strong { color: var(--text); }
+
+.hero-kpis {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+
+.kpi-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  min-width: 140px;
+}
+
+.kpi-label {
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+  font-family: var(--mono);
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  font-family: var(--mono);
+  letter-spacing: -0.02em;
+}
+
+.kpi-sub {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 2px;
+  font-family: var(--mono);
+}
+
+.kpi-green { color: var(--green2); }
+.kpi-amber { color: var(--amber2); }
+.kpi-red { color: var(--red2); }
+.kpi-blue { color: var(--accent2); }
+.kpi-white { color: var(--text); }
+
+.hero-side {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 24px;
+}
+
+.price-display {
+  font-size: 40px;
+  font-weight: 700;
+  font-family: var(--mono);
+  color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.price-change {
+  font-size: 14px;
+  font-family: var(--mono);
+  color: var(--green2);
+  margin-top: 2px;
+}
+
+.target-row {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.target-label {
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--mono);
+  margin-bottom: 8px;
+}
+
+.target-bar-wrap {
+  position: relative;
+  background: var(--bg4);
+  border-radius: 4px;
+  height: 6px;
+  margin-bottom: 12px;
+  overflow: visible;
+}
+
+.target-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--accent3), var(--accent2));
+}
+
+.target-row-prices {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-family: var(--mono);
+}
+
+.verdict-box {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: rgba(245,158,11,0.08);
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: var(--radius);
+}
+
+.verdict-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--amber2);
+  font-family: var(--mono);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.verdict-text {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* GRID LAYOUTS */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+/* CARDS */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  padding: 20px;
+  overflow: hidden;
+}
+
+.card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 16px;
+  font-family: var(--mono);
+}
+
+/* TABLES */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.data-table th {
+  text-align: right;
+  padding: 8px 12px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text3);
+  border-bottom: 1px solid var(--border2);
+  font-family: var(--mono);
+  white-space: nowrap;
+}
+
+.data-table th:first-child { text-align: left; }
+
+.data-table td {
+  text-align: right;
+  padding: 9px 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  border-bottom: 1px solid rgba(37,45,61,0.5);
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.data-table td:first-child {
+  text-align: left;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.data-table tr:last-child td { border-bottom: none; }
+
+.data-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+.data-table .highlight-row td {
+  background: rgba(59,130,246,0.06);
+  font-weight: 600;
+}
+
+.data-table .total-row td {
+  border-top: 1px solid var(--border2);
+  font-weight: 700;
+  color: var(--text);
+}
+
+.data-table .estimate-col { color: var(--text3) !important; font-style: italic; }
+
+.positive { color: var(--green2) !important; }
+.negative { color: var(--red2) !important; }
+.neutral { color: var(--amber2) !important; }
+.muted { color: var(--text3) !important; }
+.accent-col { color: var(--accent2) !important; }
+
+/* CHART CONTAINERS */
+.chart-wrap {
+  position: relative;
+  height: 280px;
+}
+
+.chart-wrap-sm { height: 200px; }
+.chart-wrap-lg { height: 340px; }
+.chart-wrap-xl { height: 420px; }
+
+/* SOURCE TAGS */
+.source-row {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.source-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-family: var(--mono);
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+
+.source-tag:hover { opacity: 0.75; }
+.source-primary { background: rgba(59,130,246,0.1); color: var(--accent2); border: 1px solid rgba(59,130,246,0.25); }
+.source-premium { background: rgba(139,92,246,0.1); color: #a78bfa; border: 1px solid rgba(139,92,246,0.25); }
+.source-secondary { background: rgba(107,117,146,0.1); color: var(--text3); border: 1px solid rgba(107,117,146,0.2); }
+.source-model { background: rgba(245,158,11,0.1); color: var(--amber2); border: 1px solid rgba(245,158,11,0.25); }
+
+/* FOOTNOTES */
+.footnote {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: var(--mono);
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* SEGMENT CHART */
+.seg-bar {
+  display: flex;
+  height: 32px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+
+.seg-bar-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--mono);
+  transition: opacity 0.15s;
+}
+
+.seg-bar-item:hover { opacity: 0.85; }
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* COMPETITIVE MAP */
+.comp-map {
+  position: relative;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius2);
+  overflow: hidden;
+}
+
+.comp-bubble {
+  position: absolute;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  cursor: default;
+  transition: transform 0.2s;
+}
+
+.comp-bubble:hover { transform: scale(1.05); }
+
+.comp-bubble-name {
+  font-size: 10px;
+  font-weight: 700;
+  font-family: var(--mono);
+  letter-spacing: 0.03em;
+  text-align: center;
+}
+
+.comp-bubble-sub {
+  font-size: 9px;
+  opacity: 0.75;
+  text-align: center;
+  margin-top: 1px;
+}
+
+/* DCF SLIDERS */
+.dcf-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.slider-group { display: flex; flex-direction: column; gap: 6px; }
+
+.slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text2);
+}
+
+.slider-val {
+  font-family: var(--mono);
+  font-weight: 600;
+  color: var(--accent2);
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--bg4);
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg);
+}
+
+/* SCENARIO BARS */
+.scenario-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.scen-row {
+  display: grid;
+  grid-template-columns: 100px 1fr 80px 80px;
+  align-items: center;
+  gap: 12px;
+}
+
+.scen-name {
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+
+.scen-track {
+  position: relative;
+  background: var(--bg4);
+  height: 8px;
+  border-radius: 4px;
+}
+
+.scen-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease;
+}
+
+.scen-price {
+  font-size: 13px;
+  font-weight: 700;
+  font-family: var(--mono);
+  text-align: right;
+}
+
+.scen-return {
+  font-size: 12px;
+  font-family: var(--mono);
+  text-align: right;
+}
+
+/* CATALYST TIMELINE */
+.timeline {
+  position: relative;
+  padding-left: 24px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: var(--border2);
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -24px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+
+.timeline-date {
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--text3);
+  margin-bottom: 2px;
+}
+
+.timeline-event {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 3px;
+}
+
+.timeline-desc {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.5;
+}
+
+/* RISK MATRIX */
+.risk-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.risk-row {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.risk-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.risk-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.risk-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.risk-prob {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+
+.prob-high { background: rgba(239,68,68,0.12); color: var(--red2); border: 1px solid rgba(239,68,68,0.25); }
+.prob-med { background: rgba(245,158,11,0.12); color: var(--amber2); border: 1px solid rgba(245,158,11,0.25); }
+.prob-low { background: rgba(16,185,129,0.12); color: var(--green2); border: 1px solid rgba(16,185,129,0.25); }
+
+.risk-impact {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-family: var(--mono);
+  color: var(--text3);
+  border: 1px solid var(--border2);
+  background: var(--bg4);
+}
+
+.risk-desc {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+
+.risk-quantify {
+  margin-top: 6px;
+  font-size: 11px;
+  font-family: var(--mono);
+  color: var(--amber2);
+}
+
+/* SENSITIVITY TABLE */
+.sens-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  font-family: var(--mono);
+}
+
+.sens-table th, .sens-table td {
+  text-align: center;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+}
+
+.sens-table th {
+  background: var(--bg4);
+  font-size: 11px;
+  color: var(--text2);
+  font-weight: 500;
+}
+
+.sens-table .row-header {
+  background: var(--bg4);
+  font-size: 11px;
+  color: var(--text2);
+  font-weight: 500;
+  text-align: left;
+}
+
+.sens-cell-high { background: rgba(16,185,129,0.12); color: var(--green2); }
+.sens-cell-mid { background: rgba(59,130,246,0.08); color: var(--accent2); }
+.sens-cell-low { background: rgba(239,68,68,0.1); color: var(--red2); }
+.sens-cell-base { background: rgba(59,130,246,0.15); color: var(--accent2); font-weight: 700; border: 1px solid rgba(59,130,246,0.4) !important; }
+
+/* APPENDIX */
+.appendix-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.appendix-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.appendix-category {
+  font-size: 11px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  margin-bottom: 10px;
+}
+
+.appendix-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 8px;
+}
+
+.appendix-item:last-child { border-bottom: none; }
+
+.appendix-claim {
+  font-size: 12px;
+  color: var(--text);
+  line-height: 1.4;
+  flex: 1;
+}
+
+.appendix-source {
+  font-size: 10px;
+  font-family: var(--mono);
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.appendix-source a {
+  color: var(--accent2);
+  text-decoration: none;
+}
+
+.appendix-source a:hover { text-decoration: underline; }
+
+/* PEERS TOGGLE */
+.peer-group-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  background: var(--bg4);
+  color: var(--text3);
+  font-family: var(--mono);
+}
+
+.data-table .peer-group-label td {
+  text-align: left;
+  font-size: 10px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text3);
+  background: var(--bg4);
+  border-bottom: 1px solid var(--border2) !important;
+}
+
+/* DISCLAIMER */
+.disclaimer {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+
+.disclaimer-text {
+  font-size: 11px;
+  color: var(--text3);
+  line-height: 1.7;
+  font-family: var(--mono);
+}
+
+.timestamp {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--text3);
+}
+
+/* TABS */
+.tab-group {
+  display: flex;
+  gap: 2px;
+  background: var(--bg4);
+  border-radius: 8px;
+  padding: 3px;
+  margin-bottom: 20px;
+  width: fit-content;
+}
+
+.tab-btn {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  color: var(--text3);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.tab-btn.active {
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+/* OVERLAP GRID (competitive positioning) */
+.overlap-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.overlap-col { }
+
+.overlap-col-header {
+  font-size: 11px;
+  font-weight: 600;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 8px 12px;
+  border-radius: 6px 6px 0 0;
+  text-align: center;
+}
+
+.overlap-col-header.core { background: rgba(59,130,246,0.15); color: var(--accent2); }
+.overlap-col-header.adjacent { background: rgba(139,92,246,0.12); color: #a78bfa; }
+.overlap-col-header.weak { background: rgba(107,117,146,0.1); color: var(--text3); }
+
+.overlap-item {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-top: none;
+  font-size: 12px;
+  background: var(--bg3);
+}
+
+.overlap-item:last-child { border-radius: 0 0 6px 6px; }
+
+.overlap-ticker {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.overlap-name {
+  font-size: 11px;
+  color: var(--text3);
+  margin-top: 1px;
+}
+
+.overlap-note {
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 4px;
+  line-height: 1.4;
+}
+
+/* PRECEDENT TX TABLE */
+.prec-note {
+  padding: 12px 16px;
+  background: rgba(245,158,11,0.05);
+  border: 1px solid rgba(245,158,11,0.2);
+  border-radius: var(--radius);
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* HIGHLIGHT BOXES */
+.insight-box {
+  background: rgba(59,130,246,0.04);
+  border: 1px solid rgba(59,130,246,0.2);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 16px;
+}
+
+.insight-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--mono);
+  color: var(--accent2);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.insight-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.bear-box {
+  background: rgba(239,68,68,0.04);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-left: 3px solid var(--red);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+}
+
+.bear-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: var(--mono);
+  color: var(--red2);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.bear-text {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.bear-quant {
+  font-size: 12px;
+  font-family: var(--mono);
+  color: var(--red2);
+  margin-top: 4px;
+}
+
+/* DCF OUTPUT BOX */
+.dcf-output-box {
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.dcf-out-label {
+  font-size: 10px;
+  font-family: var(--mono);
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.dcf-out-val {
+  font-size: 20px;
+  font-weight: 700;
+  font-family: var(--mono);
+  letter-spacing: -0.02em;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  nav { padding: 0 16px; }
+  .nav-links { display: none; }
+  .container { padding: 0 16px; }
+  .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  .dcf-controls { grid-template-columns: 1fr; }
+  .dcf-output-box { grid-template-columns: 1fr 1fr; }
+  .appendix-grid { grid-template-columns: 1fr; }
+  .hero-title { font-size: 22px; }
+  .price-display { font-size: 32px; }
+  .overlap-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <!-- SVG Logo: V letter mark inside a geometric data center rack motif -->
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="VRT Research Logo">
+      <rect width="32" height="32" rx="6" fill="#1d4ed8"/>
+      <rect x="4" y="4" width="24" height="3" rx="1.5" fill="#60a5fa"/>
+      <rect x="4" y="9" width="24" height="3" rx="1.5" fill="#3b82f6"/>
+      <path d="M10 15 L16 25 L22 15" stroke="#e8ecf4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>
+    <div>
+      <div class="nav-ticker">VRT</div>
+      <div class="nav-subtitle">Vertiv Holdings</div>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="#exec">Summary</a>
+    <a href="#business">Business</a>
+    <a href="#industry">Industry</a>
+    <a href="#competitive">Competitive</a>
+    <a href="#financials">Financials</a>
+    <a href="#dcf">DCF</a>
+    <a href="#comps">Comps</a>
+    <a href="#prec">M&A</a>
+    <a href="#scenarios">Scenarios</a>
+    <a href="#catalysts">Catalysts</a>
+    <a href="#risks">Risks</a>
+    <a href="#appendix">Sources</a>
+  </div>
+  <div class="nav-rating">
+    <span class="badge badge-hold">HOLD / REDUCE</span>
+    <span class="timestamp" id="run-timestamp">Apr 8, 2026</span>
+  </div>
+</nav>
+
+<!-- SECTION 1: EXECUTIVE SUMMARY -->
+<section id="exec" class="hero">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 class="section-title">Executive Summary</h2>
+      <span class="section-tag">One-Screen View</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-main">
+        <h1 class="hero-title">Vertiv Holdings Co <span>(NYSE: VRT)</span></h1>
+        <div class="hero-meta">
+          <span class="hero-meta-item">Data Center Power &amp; Cooling Infrastructure</span>
+          <span class="hero-meta-item">Market Cap: ~$107.5B</span>
+          <span class="hero-meta-item">As of Apr 8, 2026</span>
+          <span class="hero-meta-item">FY2025 Revenue: $10.23B</span>
+        </div>
+
+        <div class="insight-box">
+          <div class="insight-label">Variant Perception</div>
+          <div class="insight-text">
+            The market prices VRT as a high-multiple industrial cyclical (trailing P/E ~47.5x on disclosed FY2025 GAAP EPS of $3.41). The evidence-based variant perception: VRT's disclosed $15B backlog (2.9x book-to-bill), escalating hyperscaler capex, and power density migration from 10–15 kW/rack to 40–100+ kW/rack for AI clusters may warrant pricing as a secular growth compounding story — <strong>if execution continues and capex intentions are not deferred.</strong> However, given the current price of $281, the evidence does not clearly support a high-conviction BUY at this moment; the margin of safety is limited on a DCF basis, and the risk of AI capex volatility is material.
+          </div>
+        </div>
+
+        <div class="hero-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">FY2025 Revenue</div>
+            <div class="kpi-value kpi-white">$10.2B</div>
+            <div class="kpi-sub">+27.7% organic YoY</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">FY2025 Adj. Op. Margin</div>
+            <div class="kpi-value kpi-green">20.4%</div>
+            <div class="kpi-sub">+100bps YoY</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Backlog (FY2025)</div>
+            <div class="kpi-value kpi-blue">$15B</div>
+            <div class="kpi-sub">Book-to-bill ~2.9x</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">2026 EPS Guidance</div>
+            <div class="kpi-value kpi-amber">$6.02</div>
+            <div class="kpi-sub">+43% growth (adj. diluted)</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">Net Leverage</div>
+            <div class="kpi-value kpi-green">0.5x</div>
+            <div class="kpi-sub">Year-end FY2025</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-side">
+        <div class="kpi-label">Current Price (After Hours Apr 8)</div>
+        <div class="price-display">$281.03</div>
+        <div class="price-change">▲ $18.73 (+7.14%) today</div>
+
+        <div class="target-row">
+          <div class="target-label">Price Target Range (Model Outputs)</div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;font-size:11px;font-family:var(--mono);color:var(--text3)">
+            <span>Bear $115</span><span>Base $208</span><span>Bull $333</span>
+          </div>
+          <div class="target-bar-wrap">
+            <div class="target-bar-fill" style="width: 64%;"></div>
+          </div>
+          <div class="target-row-prices">
+            <span style="color:var(--red2)">Bear: $115 (-59%)</span>
+            <span style="color:var(--accent2)">Base: $208 (-26%)</span>
+            <span style="color:var(--green2)">Bull: $333 (+18%)</span>
+          </div>
+
+          <div class="target-row" style="margin-top:12px">
+            <div class="target-label">Probability-Weighted Target</div>
+            <div style="font-size:22px;font-weight:700;font-family:var(--mono);color:var(--red2)">$214</div>
+            <div style="font-size:12px;color:var(--text3);font-family:var(--mono)">Implied return: ~−23.8%</div>
+          </div>
+        </div>
+
+        <div class="verdict-box">
+          <div class="verdict-title">Recommendation: HOLD / REDUCE</div>
+          <div class="verdict-text">
+            The long thesis has structural merit: backlog visibility, power density tailwinds, and an expanding service footprint provide credible growth support. However, at $281, the DCF base case of $208/share implies ~−26% downside, and the probability-weighted target of ~$214 carries ~−24% implied downside. We do not reach a BUY — or even a neutral HOLD — on valuation alone. Bears are not required: even the base case (VRT executes FY2026 guidance) does not support current pricing. <strong>Watch for a re-entry if price corrects toward $200–220 (near base-case intrinsic value).</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: BUSINESS OVERVIEW -->
+<section id="business">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 class="section-title">Business Overview</h2>
+      <span class="section-tag">Primary Sources</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <p style="font-size:13px;color:var(--text2);line-height:1.7;margin-bottom:16px">
+          Vertiv Holdings Co (founded 1965 as Liebert Corp, formerly Emerson Network Power, taken public Feb 2020 via SPAC) designs, manufactures, and services power management, thermal management, and integrated rack solutions for data centers, communication networks, and commercial/industrial facilities. It employs ~34,000 people globally.
+        </p>
+
+        <!-- Revenue by Product Mix -->
+        <div class="card">
+          <div class="card-title">FY2025 Revenue by Product Line (Disclosed)</div>
+          <div class="seg-bar">
+            <div class="seg-bar-item" style="width:80.2%;background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:white;">80.2%</div>
+            <div class="seg-bar-item" style="width:19.8%;background:linear-gradient(135deg,#0d9488,#10b981);color:white;">19.8%</div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>Products ($8.21B)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div>Services &amp; Spares ($2.02B)</div>
+          </div>
+          <div class="footnote" style="margin-top:10px">
+            ★ Services &amp; Spares Mix — FY2025: $2,022.9M ÷ $10,229.9M = <strong>19.8%</strong><br>
+            ★ Services &amp; Spares Mix — FY2024: $1,766.6M ÷ $8,011.8M = <strong>22.0%</strong><br>
+            Note: Both calculations use the same reported segment definitions from the finance/segments data sourced from VRT filings. The FY2024 numerator ($1,766.6M) and denominator ($8,011.8M) differ from FY2025 ($2,022.9M ÷ $10,229.9M) on a like-for-like basis. Products grew faster than Services in FY2025, causing the reported share to move from 22.0% to 19.8%. VRT characterizes this segment as having "recurring characteristics" (management language in investor presentations); the company does NOT formally define it as "recurring revenue" in its 10-K.
+          </div>
+          <div class="source-row">
+            <a href="https://www.perplexity.ai/finance/VRT/financials" class="source-tag source-primary" target="_blank">Primary: VRT Financials (Perplexity Finance)</a>
+            <span class="source-tag source-model">Computer Analysis</span>
+          </div>
+        </div>
+
+        <!-- Geographic Split -->
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">FY2025 Revenue by Geography (Disclosed)</div>
+          <div class="seg-bar">
+            <div class="seg-bar-item" style="width:62.4%;background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:white;font-size:10px;">Americas 62.4%</div>
+            <div class="seg-bar-item" style="width:17.8%;background:linear-gradient(135deg,#b45309,#f59e0b);color:white;font-size:10px;">EMEA 17.8%</div>
+            <div class="seg-bar-item" style="width:19.7%;background:linear-gradient(135deg,#0e7490,#22d3ee);color:white;font-size:10px;">APAC 19.7%</div>
+          </div>
+          <div class="legend-row">
+            <div class="legend-item"><div class="legend-dot" style="background:#8b5cf6"></div>Americas $6,386M (41% organic growth FY25)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>EMEA $1,824M (-2% organic FY25)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#22d3ee"></div>APAC $2,019M (+18% organic FY25)</div>
+          </div>
+          <div class="source-row">
+            <a href="https://www.perplexity.ai/finance/VRT/financials" class="source-tag source-primary" target="_blank">Primary: VRT Q4 2025 Earnings / 10-K</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <!-- Product segment description -->
+        <div class="card">
+          <div class="card-title">Product Segments (FY2023 last disclosed breakdown)</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Segment</th>
+                <th>FY2023 Rev</th>
+                <th>Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Critical Infrastructure &amp; Solutions (CIS)</td>
+                <td>$4,449M</td>
+                <td style="text-align:right;font-size:11px;color:var(--text3)">UPS, switchgear, busway, AC power</td>
+              </tr>
+              <tr>
+                <td>Integrated Rack Solutions (IRS)</td>
+                <td>$822M</td>
+                <td style="text-align:right;font-size:11px;color:var(--text3)">Racks, PDUs, thermal mgmt</td>
+              </tr>
+              <tr>
+                <td>Services &amp; Spares</td>
+                <td>$1,592M</td>
+                <td style="text-align:right;font-size:11px;color:var(--text3)">Lifecycle services, maintenance</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="footnote">VRT ceased breaking out CIS/IRS separately starting FY2024, disclosing only Total Products vs. Services &amp; Spares. FY2024/FY2025 data uses that revised definition; CIS/IRS split is not comparable after FY2023.</div>
+          <div class="source-row">
+            <a href="https://www.perplexity.ai/finance/VRT/financials" class="source-tag source-primary" target="_blank">Primary: VRT Segments Data</a>
+          </div>
+        </div>
+
+        <!-- Backlog / Key KPIs -->
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">Order Backlog &amp; Book-to-Bill</div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Metric</th><th>FY2021</th><th>FY2022</th><th>FY2023</th><th>FY2024</th><th>FY2025</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Total Backlog ($B)</td>
+                <td>$3.2</td>
+                <td>$4.8</td>
+                <td>$5.5</td>
+                <td>$7.2</td>
+                <td class="accent-col">$15.0</td>
+              </tr>
+              <tr>
+                <td>YoY Growth</td>
+                <td class="muted">—</td>
+                <td class="positive">+49%</td>
+                <td class="positive">+16%</td>
+                <td class="positive">+30%</td>
+                <td class="positive">+109%</td>
+              </tr>
+              <tr>
+                <td>Book-to-Bill (Q4)</td>
+                <td class="muted">~1.0x</td>
+                <td class="muted">~1.2x</td>
+                <td class="muted">~1.3x</td>
+                <td class="muted">~1.4x</td>
+                <td class="accent-col">~2.9x</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="footnote">
+            FY2025 $15B backlog per Q4 2025 earnings call (Feb 11, 2026). Q4 2025 organic orders +252% YoY. Management stated book-to-bill of "approximately 2.9 times" (primary source: Q4 2025 earnings transcript). Backlog is disclosed annually in 10-K; quarterly reporting of orders/backlog was discontinued after Q4 2025 per management guidance.
+          </div>
+          <div class="source-row">
+            <a href="https://investors.vertiv.com" class="source-tag source-primary" target="_blank">Primary: VRT Q4 2025 Earnings Call</a>
+          </div>
+        </div>
+
+        <!-- Customer Concentration -->
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">Customer Concentration (Disclosed)</div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.6">
+            VRT does not disclose individual customer names or concentration percentages in its 10-K. Per 10-K risk factors, a small number of large customers (hyperscalers and large colocation operators) represent a meaningful portion of revenue. Specific percentages are <em>not disclosed</em> — any quantification beyond this would be an estimate, not a primary-source fact.
+          </p>
+          <div class="source-row">
+            <span class="source-tag source-secondary">Secondary: VRT 10-K Risk Factor Disclosure</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: INDUSTRY TAM -->
+<section id="industry">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 class="section-title">Industry TAM &amp; Power Density Inflection</h2>
+      <span class="section-tag">Statista · CB Insights · Web</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="insight-box">
+          <div class="insight-label">Differentiated Insight: The kW/Rack Multiplier Effect</div>
+          <div class="insight-text">
+            Traditional data center racks operate at 5–15 kW. AI GPU clusters (Nvidia H100/Blackwell) require 40–100+ kW per rack, with next-generation configurations (Blackwell Ultra, Rubin) projected at 250–900 kW per rack by 2026–2027. This 10–60x density increase is not merely a demand growth story — it is a per-unit addressable market expansion. At VRT's disclosed ~$3M–$3.5M per megawatt of content (per Q4 2025 earnings Q&amp;A), the content per rack scales proportionally with power density.
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Data Center Power/Cooling TAM (Illustrative, 2024–2030E)</div>
+          <div class="chart-wrap">
+            <canvas id="tamChart"></canvas>
+          </div>
+          <div class="footnote">
+            Global data center market (capex + cooling) estimate. Green data center market: $53.9B (2023) → $187B+ (2030E) per Statista/Global Market Insights. VRT's addressable slice is a subset of total data center infrastructure capex; exact market share not disclosed by VRT.
+          </div>
+          <div class="source-row">
+            <a href="https://cashmere.io/v/Lpf7tK" class="source-tag source-premium" target="_blank">Premium: Statista — Global Green DC Market</a>
+            <a href="https://cashmere.io/v/mDzCh8" class="source-tag source-premium" target="_blank">Premium: CB Insights — AI DC Value Chain</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">Power Density per Rack — Historical &amp; Projected</div>
+          <div class="chart-wrap">
+            <canvas id="densityChart"></canvas>
+          </div>
+          <div class="footnote">
+            Traditional racks: 5–15 kW. AI GPU racks (H100/H200): 40–100 kW. Blackwell Ultra/Rubin: 250–900 kW (2026–2027E). Source: introl.com blog (secondary) citing OCP industry data; Ramboll engineering analysis (secondary); CB Insights AI DC value chain report.
+          </div>
+          <div class="source-row">
+            <a href="https://introl.com/blog/high-density-racks-100kw-ai-data-center-ocp-2025" class="source-tag source-secondary" target="_blank">Secondary: Introl / OCP</a>
+            <a href="https://www.ramboll.com/en-us/insights/decarbonise-for-net-zero/100-kw-per-rack-data-centers-evolution-power-density" class="source-tag source-secondary" target="_blank">Secondary: Ramboll</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">Hyperscaler CapEx — Disclosed Guidance (2026)</div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Company</th><th>2025 Actual ($B)</th><th>2026 Guidance ($B)</th><th>YoY Growth</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Amazon (AWS)</td><td>~$125B</td><td>~$200B</td><td class="positive">+60%</td></tr>
+              <tr><td>Alphabet (Google)</td><td>~$91B</td><td>$175–185B</td><td class="positive">+92–103%</td></tr>
+              <tr><td>Meta</td><td>~$72B</td><td>$115–135B</td><td class="positive">+60–88%</td></tr>
+              <tr><td>Microsoft</td><td>~$90B</td><td>$110–120B</td><td class="positive">+22–33%</td></tr>
+              <tr class="total-row"><td>Big Four Total</td><td>~$378B</td><td>~$600–640B</td><td class="positive">+59–69%</td></tr>
+            </tbody>
+          </table>
+          <div class="footnote">
+            Source: Company Q4 2025 earnings calls and press releases (primary). These are disclosed capex guidance/intentions for the full calendar year 2026, not contractual obligations to VRT. Allocation between infrastructure categories is not separately disclosed; the "infrastructure" portion covering power/cooling is inferred. Do not treat as VRT revenue equivalents.
+          </div>
+          <div class="source-row">
+            <a href="https://datacenterrichness.substack.com/p/hyperscalers-plan-630-billion-in" class="source-tag source-secondary" target="_blank">Secondary: DC Richness (aggregating Q4 earnings)</a>
+            <a href="https://futurumgroup.com/insights/ai-capex-2026-the-690b-infrastructure-sprint/" class="source-tag source-secondary" target="_blank">Secondary: Futurum Group</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: COMPETITIVE POSITIONING -->
+<section id="competitive">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 class="section-title">Competitive Positioning</h2>
+      <span class="section-tag">CB Insights · Primary</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="overlap-grid" style="grid-template-columns:1fr 1fr 1fr;">
+          <div class="overlap-col">
+            <div class="overlap-col-header core">Core Peers</div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">ETN</div>
+              <div class="overlap-name">Eaton Corp</div>
+              <div class="overlap-note">Power mgmt, UPS, switchgear; strong data center exposure; direct overlap in electrical infrastructure</div>
+            </div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">SE.PA</div>
+              <div class="overlap-name">Schneider Electric</div>
+              <div class="overlap-note">Galaxy UPS, APC, Motivair cooling acquisition; nearest full-portfolio competitor</div>
+            </div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">NVT</div>
+              <div class="overlap-name">nVent Electric</div>
+              <div class="overlap-note">Thermal management, enclosures; growing data center exposure post-EPG acq.</div>
+            </div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">MOD</div>
+              <div class="overlap-name">Modine Manufacturing</div>
+              <div class="overlap-note">Cooling solutions; Climate Solutions segment with strong DC exposure</div>
+            </div>
+          </div>
+          <div class="overlap-col">
+            <div class="overlap-col-header adjacent">Adjacent Anchors</div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">EMR</div>
+              <div class="overlap-name">Emerson Electric</div>
+              <div class="overlap-note">Former parent; industrial automation focus; limited DC direct exposure post-split</div>
+            </div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">ROP</div>
+              <div class="overlap-name">Roper Technologies</div>
+              <div class="overlap-note">High-margin software/industrial; different profile but used as premium comps anchor</div>
+            </div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">LR.PA</div>
+              <div class="overlap-name">Legrand</div>
+              <div class="overlap-note">DC wiring/infrastructure; ~24% of sales to DC; less direct on power/thermal</div>
+            </div>
+          </div>
+          <div class="overlap-col">
+            <div class="overlap-col-header weak">Weak Fits</div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">GE</div>
+              <div class="overlap-name">GE Vernova</div>
+              <div class="overlap-note">Grid/turbines; different customer; excluded from comps table</div>
+            </div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">ABB</div>
+              <div class="overlap-name">ABB Ltd</div>
+              <div class="overlap-note">Broader industrial; some DC overlap but diluted by other segments</div>
+            </div>
+            <div class="overlap-item">
+              <div class="overlap-ticker">RRX</div>
+              <div class="overlap-name">Regal Rexnord</div>
+              <div class="overlap-note">Motion/power; limited DC-specific exposure; excluded</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">VRT Competitive Advantages (Primary-Source Based)</div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Capability</th><th>Evidence / Source</th><th>Defensibility</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Integrated portfolio (power + thermal)</td>
+                <td style="text-align:right;font-size:11px;color:var(--text2)">VRT Q4 '25 earnings; OneCore/SmartRow products</td>
+                <td class="positive" style="text-align:right">High</td>
+              </tr>
+              <tr>
+                <td>Liquid cooling scale-up</td>
+                <td style="text-align:right;font-size:11px;color:var(--text2)">CEO quotes; PurgeRite acquisition ($1B)</td>
+                <td class="neutral" style="text-align:right">Medium</td>
+              </tr>
+              <tr>
+                <td>Service lifecycle footprint (~5,000 technicians)</td>
+                <td style="text-align:right;font-size:11px;color:var(--text2)">Disclosed: lifecycle services orders +25%+ YoY</td>
+                <td class="positive" style="text-align:right">High</td>
+              </tr>
+              <tr>
+                <td>$15B backlog / advanced payments</td>
+                <td style="text-align:right;font-size:11px;color:var(--text2)">VRT Q4 '25 10-K disclosure</td>
+                <td class="neutral" style="text-align:right">Medium</td>
+              </tr>
+              <tr>
+                <td>Prefabricated solutions (speed to token)</td>
+                <td style="text-align:right;font-size:11px;color:var(--text2)">OneCore / SmartRow; Hut 8, Compass deals</td>
+                <td class="neutral" style="text-align:right">Emerging</td>
+              </tr>
+              <tr>
+                <td>Pricing power (price &gt; inflation FY2025/2026E)</td>
+                <td style="text-align:right;font-size:11px;color:var(--text2)">Management Q4 '25 call (not independently audited)</td>
+                <td class="neutral" style="text-align:right">Unverified</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="footnote">Source: Q4 2025 earnings transcript, VRT press releases, and PitchBook company profile. Defensibility ratings are analyst estimates, not primary-source disclosures.</div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">Liquid Cooling Competitive Dynamics</div>
+          <p style="font-size:13px;color:var(--text2);line-height:1.7">
+            Per CB Insights (AI Data Center Value Chain, Nov 2024), liquid cooling is gaining adoption: 38% of surveyed IT professionals expect to incorporate it by 2026 (up from 20% in 2024). Competitors include Schneider Electric (Motivair acquisition), JetCool, ZutaCore, LiquidStack (startups). VRT differentiates via its full-stack approach (CDUs + direct-to-chip + fluid management via PurgeRite). VRT does not separately disclose liquid cooling revenue; this remains an estimate-range, not a disclosed fact.
+          </p>
+          <div class="source-row">
+            <a href="https://cashmere.io/v/mDzCh8" class="source-tag source-premium" target="_blank">Premium: CB Insights AI DC Value Chain</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: FINANCIAL PROJECTIONS -->
+<section id="financials">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 class="section-title">Financial Summary &amp; Projections</h2>
+      <span class="section-tag">Primary (10-K) + Model</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3-Statement Summary Model ($M unless stated)</div>
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Metric</th>
+            <th>FY2021A</th>
+            <th>FY2022A</th>
+            <th>FY2023A</th>
+            <th>FY2024A</th>
+            <th>FY2025A</th>
+            <th style="color:var(--amber2)">FY2026E</th>
+            <th style="color:var(--amber2)">FY2027E</th>
+            <th style="color:var(--amber2)">FY2028E</th>
+            <th style="color:var(--amber2)">FY2029E</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- INCOME STATEMENT -->
+          <tr><td colspan="10" class="muted" style="font-size:11px;padding:8px 12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.08em;">Income Statement</td></tr>
+          <tr>
+            <td>Revenue</td>
+            <td>$4,998</td><td>$5,692</td><td>$6,863</td><td>$8,012</td><td>$10,230</td>
+            <td class="estimate-col">$13,685</td>
+            <td class="estimate-col">$16,917</td>
+            <td class="estimate-col">$19,648</td>
+            <td class="estimate-col">$22,200</td>
+          </tr>
+          <tr>
+            <td>YoY Growth</td>
+            <td class="muted">—</td><td class="positive">+13.9%</td><td class="positive">+20.6%</td><td class="positive">+16.7%</td><td class="positive">+27.7%</td>
+            <td class="estimate-col positive">+33.8%</td>
+            <td class="estimate-col positive">+23.6%</td>
+            <td class="estimate-col positive">+16.1%</td>
+            <td class="estimate-col positive">+13.0%</td>
+          </tr>
+          <tr>
+            <td>Gross Profit</td>
+            <td>$1,523</td><td>$1,616</td><td>$2,401</td><td>$2,934</td><td>$3,715</td>
+            <td class="estimate-col">$5,146</td><td class="estimate-col">$6,456</td><td class="estimate-col">$7,708</td><td class="estimate-col">$8,800</td>
+          </tr>
+          <tr>
+            <td>Gross Margin %</td>
+            <td>30.5%</td><td>28.4%</td><td>35.0%</td><td>36.6%</td><td>36.3%</td>
+            <td class="estimate-col">37.6%</td><td class="estimate-col">38.2%</td><td class="estimate-col">39.2%</td><td class="estimate-col">39.6%</td>
+          </tr>
+          <tr>
+            <td>Operating Profit (GAAP)</td>
+            <td>$260</td><td>$223</td><td>$872</td><td>$1,367</td><td>$1,830</td>
+            <td class="estimate-col">$2,700</td><td class="estimate-col">$3,500</td><td class="estimate-col">$4,200</td><td class="estimate-col">$4,900</td>
+          </tr>
+          <tr>
+            <td>EBITDA (calc.)</td>
+            <td>$487</td><td>$526</td><td>$1,143</td><td>$1,644</td><td>$2,138</td>
+            <td class="estimate-col">$3,267</td><td class="estimate-col">$4,240</td><td class="estimate-col">$5,085</td><td class="estimate-col">$5,800</td>
+          </tr>
+          <tr>
+            <td>EBITDA Margin %</td>
+            <td>9.7%</td><td>9.2%</td><td>16.7%</td><td>20.5%</td><td>20.9%</td>
+            <td class="estimate-col">23.9%</td><td class="estimate-col">25.1%</td><td class="estimate-col">25.9%</td><td class="estimate-col">26.1%</td>
+          </tr>
+          <tr>
+            <td>Net Income (GAAP)</td>
+            <td>$120</td><td>$77</td><td>$460</td><td>$496</td><td>$1,333</td>
+            <td class="estimate-col">$2,153</td><td class="estimate-col">$2,893</td><td class="estimate-col">$3,616</td><td class="estimate-col">$4,100</td>
+          </tr>
+          <tr>
+            <td>Diluted EPS (GAAP)</td>
+            <td>$0.33</td><td>$(0.04)</td><td>$1.19</td><td>$1.28</td><td>$3.41</td>
+            <td class="estimate-col">~$5.50</td><td class="estimate-col">~$7.40</td><td class="estimate-col">~$9.25</td><td class="estimate-col">~$10.50</td>
+          </tr>
+          <tr style="border-top:1px solid var(--border2)">
+            <td style="font-size:11px;color:var(--amber2)">Adj. Diluted EPS (Mgmt guidance)</td>
+            <td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td class="muted">$2.85</td><td class="amber2">$4.20</td>
+            <td class="estimate-col neutral">$6.02¹</td>
+            <td class="estimate-col">$9.23²</td>
+            <td class="estimate-col">$10.94²</td>
+            <td class="estimate-col">$12.00E</td>
+          </tr>
+          <!-- BALANCE SHEET -->
+          <tr><td colspan="10" class="muted" style="font-size:11px;padding:8px 12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.08em;">Balance Sheet (Key Items)</td></tr>
+          <tr>
+            <td>Cash &amp; Equivalents</td>
+            <td>$439</td><td>$261</td><td>$780</td><td>$1,228</td><td>$1,728</td>
+            <td class="estimate-col">$2,100E</td><td class="estimate-col">$2,900E</td><td class="estimate-col">$3,900E</td><td class="estimate-col">$5,000E</td>
+          </tr>
+          <tr>
+            <td>Total Assets</td>
+            <td>$6,940</td><td>$7,096</td><td>$7,999</td><td>$9,133</td><td>$12,212</td>
+            <td class="estimate-col">$14,500E</td><td class="estimate-col">$17,000E</td><td class="estimate-col">$20,000E</td><td class="estimate-col">$23,000E</td>
+          </tr>
+          <tr>
+            <td>Shareholders' Equity</td>
+            <td>$1,418</td><td>$1,442</td><td>$2,015</td><td>$2,434</td><td>$3,941</td>
+            <td class="estimate-col">$5,700E</td><td class="estimate-col">$7,900E</td><td class="estimate-col">$10,600E</td><td class="estimate-col">$13,400E</td>
+          </tr>
+          <tr>
+            <td>Goodwill</td>
+            <td>$1,330</td><td>$1,285</td><td>$1,330</td><td>$1,321</td><td>$2,034</td>
+            <td class="estimate-col">$2,100E</td><td class="estimate-col">$2,100E</td><td class="estimate-col">$2,100E</td><td class="estimate-col">$2,100E</td>
+          </tr>
+          <!-- CASH FLOW -->
+          <tr><td colspan="10" class="muted" style="font-size:11px;padding:8px 12px;font-family:var(--mono);text-transform:uppercase;letter-spacing:0.08em;">Cash Flow Statement</td></tr>
+          <tr>
+            <td>Operating Cash Flow</td>
+            <td>$211</td><td>$(153)</td><td>$901</td><td>$1,319</td><td>$2,114</td>
+            <td class="estimate-col">$2,900E</td><td class="estimate-col">$3,700E</td><td class="estimate-col">$4,600E</td><td class="estimate-col">$5,300E</td>
+          </tr>
+          <tr>
+            <td>Capex</td>
+            <td>$(73)</td><td>$(100)</td><td>$(128)</td><td>$(167)</td><td>$(220)</td>
+            <td class="estimate-col">$(460)E</td><td class="estimate-col">$(610)E</td><td class="estimate-col">$(710)E</td><td class="estimate-col">$(780)E</td>
+          </tr>
+          <tr>
+            <td>Free Cash Flow (calc.)</td>
+            <td>$138</td><td>$(253)</td><td>$773</td><td>$1,152</td><td>$1,894</td>
+            <td class="estimate-col">$2,440E</td><td class="estimate-col">$3,090E</td><td class="estimate-col">$3,890E</td><td class="estimate-col">$4,520E</td>
+          </tr>
+          <tr>
+            <td>FCF Margin</td>
+            <td>2.8%</td><td>neg.</td><td>11.3%</td><td>14.4%</td><td>18.5%</td>
+            <td class="estimate-col">17.8%E</td><td class="estimate-col">18.3%E</td><td class="estimate-col">19.8%E</td><td class="estimate-col">20.4%E</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="footnote">
+        ¹ FY2026 Adj. EPS of $6.02 per management guidance (Q4 2025 earnings call, Feb 11, 2026). GAAP EPS estimates are Computer model estimates.<br>
+        ² FY2027–2028 consensus estimates from finance/estimates data. FY2029 is Computer extrapolation.<br>
+        A = Actual (primary source: VRT 10-K/earnings). E = Estimated (Computer model, labeled separately from disclosed data).<br>
+        FY2026 Capex guidance: 3–4% of sales (~3.5% midpoint = ~$460M). Balance sheet projections are Computer estimates.
+      </div>
+      <div class="source-row">
+        <a href="https://www.perplexity.ai/finance/VRT/financials" class="source-tag source-primary" target="_blank">Primary: VRT 10-K Financials</a>
+        <a href="https://investors.vertiv.com/news/news-details/2026/Vertiv-Reports-Strong-Fourth-Quarter-and-Full-Year-2025-Results" class="source-tag source-primary" target="_blank">Primary: Q4 2025 Earnings Release</a>
+        <span class="source-tag source-model">FY2026–2029E: Computer Model + Consensus</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: DCF VALUATION -->
+<section id="dcf">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 class="section-title">DCF Valuation</h2>
+      <span class="section-tag">Interactive · Model</span>
+    </div>
+
+    <!-- Timestamp and macro inputs -->
+    <div class="insight-box" style="margin-bottom:20px">
+      <div class="insight-label">Market Inputs — Timestamped Apr 8, 2026, 6:39 PM CDT</div>
+      <div class="insight-text" style="font-family:var(--mono);font-size:12px">
+        Current Price: $281.03 (after-hours) | 10-Yr UST Yield (risk-free): ~4.17% (AlphaSpread, Apr 2026) | ERP: ~4.18% (AlphaSpread) | VRT Beta: 1.05 (AlphaSpread; note: Gurufocus estimates ~1.96 using longer window — significant disagreement, we use 1.05 as per alphaspread.com's current estimate) | Pre-tax cost of debt: ~4.98% | Tax rate: ~25% | WACC (base): ~8.6%<br>
+        Diluted Weighted-Avg Shares (FY2025 GAAP): 390.7M | Current Basic Shares Outstanding (approx.): 381.7M | Current Diluted Shares Outstanding (approx.): 390–395M (used in per-share calculation below)
+      </div>
+    </div>
+
+    <div class="dcf-controls">
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>WACC</span>
+          <span class="slider-val" id="wacc-val">8.6%</span>
+        </div>
+        <input type="range" id="wacc-slider" min="7" max="11" step="0.1" value="8.6">
+      </div>
+      <div class="slider-group">
+        <div class="slider-label">
+          <span>Terminal Growth Rate</span>
+          <span class="slider-val" id="tgr-val">3.5%</span>
+        </div>
+        <input type="range" id="tgr-slider" min="2" max="5" step="0.1" value="3.5">
+      </div>
+    </div>
+
+    <div class="dcf-output-box" id="dcf-output">
+      <div>
+        <div class="dcf-out-label">Intrinsic Value / Share</div>
+        <div class="dcf-out-val kpi-red" id="dcf-iv">$208</div>
+      </div>
+      <div>
+        <div class="dcf-out-label">Enterprise Value</div>
+        <div class="dcf-out-val kpi-white" id="dcf-ev">$113.0B</div>
+      </div>
+      <div>
+        <div class="dcf-out-label">Implied Return</div>
+        <div class="dcf-out-val kpi-red" id="dcf-return">-26.0%</div>
+      </div>
+      <div>
+        <div class="dcf-out-label">vs. Current ($281)</div>
+        <div class="dcf-out-val" id="dcf-vs" style="color:var(--red2)">OVERVALUED</div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px">
+      <div>
+        <div class="card">
+          <div class="card-title">DCF Assumptions (Base Case)</div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Input</th><th>Value</th><th>Basis</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>FY2025 EBITDA (base)</td><td>$2,138M</td><td style="text-align:right;font-size:11px;color:var(--text3)">Primary: 10-K</td></tr>
+              <tr><td>Revenue CAGR FY25–29E</td><td>~21%</td><td style="text-align:right;font-size:11px;color:var(--text3)">Model / Consensus</td></tr>
+              <tr><td>EBITDA Margin FY29E</td><td>~26%</td><td style="text-align:right;font-size:11px;color:var(--text3)">Model estimate</td></tr>
+              <tr><td>Capex / Revenue</td><td>3.5% (FY26E)</td><td style="text-align:right;font-size:11px;color:var(--text3)">Mgmt guidance Q4 '25</td></tr>
+              <tr><td>WACC (base)</td><td>8.6%</td><td style="text-align:right;font-size:11px;color:var(--text3)">CAPM: 4.17+1.05×4.18%</td></tr>
+              <tr><td>Terminal Growth Rate</td><td>3.5%</td><td style="text-align:right;font-size:11px;color:var(--text3)">Model assumption</td></tr>
+              <tr><td>Net Debt (FY2025)</td><td>$1,330M</td><td style="text-align:right;font-size:11px;color:var(--text3)">Primary: ratios data</td></tr>
+              <tr><td>Diluted Shares</td><td>~392M</td><td style="text-align:right;font-size:11px;color:var(--text3)">FY2025 wtd avg + est.</td></tr>
+            </tbody>
+          </table>
+          <div class="footnote">
+            EV → Equity Value bridge: EV − Net Debt = Equity Value. Per-share = Equity Value ÷ Diluted Shares (~392M). Beta of 1.05 from AlphaSpread (Apr 2026); lower than some providers (Gurufocus: 1.96). If the higher beta (1.96) is used: Cost of Equity = 4.17% + 1.96×4.18% = 12.35%, WACC ≈ 11.6%, producing a materially lower intrinsic value (~$155–$170).
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">WACC vs. Terminal Growth — Sensitivity Table (Intrinsic Value / Share)</div>
+          <div style="overflow-x:auto">
+          <table class="sens-table" id="sens-table">
+            <thead>
+              <tr>
+                <th class="row-header">WACC ↓ / TGR →</th>
+                <th>2.0%</th><th>2.5%</th><th>3.0%</th><th>3.5%</th><th>4.0%</th><th>4.5%</th><th>5.0%</th>
+              </tr>
+            </thead>
+            <tbody id="sens-tbody">
+              <!-- populated by JS -->
+            </tbody>
+          </table>
+          </div>
+          <div class="footnote">
+            Sensitivity uses base FCF projections (see financials table). Green = material upside (&gt;$320/sh); Blue = fair value (&gt;$250/sh); Red = downside (&lt;$220/sh). Base case highlighted (WACC ~8.6%, TGR 3.5%).
+          </div>
+          <div class="source-row">
+            <span class="source-tag source-model">Computer Model</span>
+            <span class="source-tag source-secondary">AlphaSpread (WACC inputs)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7: TRADING COMPS -->
+<section id="comps">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 class="section-title">Trading Comparables</h2>
+      <span class="section-tag">Primary: Perplexity Finance</span>
+    </div>
+
+    <div class="card">
+      <div class="card-title">EV/EBITDA, EV/Revenue, P/E — Latest Fiscal Year (As of Apr 8, 2026)</div>
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Company</th>
+            <th>Category</th>
+            <th>EV ($B)</th>
+            <th>EV/EBITDA</th>
+            <th>EV/Revenue</th>
+            <th>P/E (GAAP)</th>
+            <th>EBITDA Margin</th>
+            <th>NTM Rev Growth</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td>Vertiv (VRT)</td>
+            <td class="accent-col" style="text-align:right">Subject</td>
+            <td>~$109B²</td>
+            <td class="accent-col">~31.5x¹</td>
+            <td class="accent-col">~6.6x¹</td>
+            <td class="accent-col">~47.5x</td>
+            <td>20.9%</td>
+            <td class="positive estimate-col">~34%E</td>
+          </tr>
+          <!-- Core Peers -->
+          <tr>
+            <td colspan="8" style="background:var(--bg4);font-size:10px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;padding:6px 12px;">Core Peers (direct power/thermal DC overlap)</td>
+          </tr>
+          <tr>
+            <td>Eaton (ETN)</td>
+            <td style="text-align:right;color:var(--accent2);font-size:11px">Core</td>
+            <td>$132B</td>
+            <td>21.3x</td>
+            <td>4.8x</td>
+            <td>30.5x</td>
+            <td>22.6%</td>
+            <td class="estimate-col muted">~8%E</td>
+          </tr>
+          <tr>
+            <td>nVent (NVT)</td>
+            <td style="text-align:right;color:var(--accent2);font-size:11px">Core</td>
+            <td>$17.8B</td>
+            <td>21.6x</td>
+            <td>4.6x</td>
+            <td>23.7x</td>
+            <td>21.2%</td>
+            <td class="estimate-col muted">~12%E</td>
+          </tr>
+          <tr>
+            <td>Modine (MOD)</td>
+            <td style="text-align:right;color:var(--accent2);font-size:11px">Core</td>
+            <td>$4.3B</td>
+            <td>11.8x</td>
+            <td>1.7x</td>
+            <td>22.4x</td>
+            <td>14.0%</td>
+            <td class="estimate-col muted">~10%E</td>
+          </tr>
+          <tr>
+            <td>Emerson (EMR)</td>
+            <td style="text-align:right;color:var(--accent2);font-size:11px">Core</td>
+            <td>$85.4B</td>
+            <td>14.4x</td>
+            <td>4.7x</td>
+            <td>32.5x</td>
+            <td>32.9%</td>
+            <td class="estimate-col muted">~8%E</td>
+          </tr>
+          <!-- Adjacent Anchors -->
+          <tr>
+            <td colspan="8" style="background:var(--bg4);font-size:10px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;padding:6px 12px;">Adjacent Valuation Anchors (premium comps; limited direct DC overlap)</td>
+          </tr>
+          <tr>
+            <td>Roper Technologies (ROP)</td>
+            <td style="text-align:right;color:#a78bfa;font-size:11px">Adjacent</td>
+            <td>$55.7B</td>
+            <td>17.7x</td>
+            <td>7.1x</td>
+            <td>31.3x</td>
+            <td>39.8%</td>
+            <td class="estimate-col muted">~8%E</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr class="total-row">
+            <td>Core Peer Median</td>
+            <td colspan="2"></td>
+            <td>17.8x</td>
+            <td>4.7x</td>
+            <td>27.9x</td>
+            <td>22.4%</td>
+            <td class="estimate-col muted">~10%E</td>
+          </tr>
+        </tfoot>
+      </table>
+      </div>
+      <div class="footnote">
+        ¹ VRT EV/EBITDA and EV/Revenue from VRT ratios data (FY2025 year-end ratios: 29.6x and 6.2x respectively); updated with current market cap $107.5B + net debt $1.33B ≈ TEV ~$109B, divided by FY2025 EBITDA $2.14B = ~51x on LTM (ratio divergence reflects different date snapshots). The ~31.5x figure uses consensus forward FY2026E EBITDA of ~$3.3B as denominator.<br>
+        ² All peer multiples from Perplexity Finance ratios data (most recently disclosed fiscal year per each company's fiscal calendar). NTM growth rates are Computer estimates from consensus. Do not treat NTM growth as primary-source facts without independent verification.<br>
+        Growth-adjusted: VRT trades at ~0.93x EV/EBITDA per percentage point of estimated 2026 revenue growth (~34%E), vs. core peer median ~1.7x, suggesting relative pricing is reasonable — but only if the growth rate materializes.
+      </div>
+      <div class="source-row">
+        <a href="https://www.perplexity.ai/finance/VRT" class="source-tag source-primary" target="_blank">Primary: VRT (Perplexity Finance)</a>
+        <a href="https://www.perplexity.ai/finance/ETN" class="source-tag source-primary" target="_blank">Primary: ETN</a>
+        <a href="https://www.perplexity.ai/finance/NVT" class="source-tag source-primary" target="_blank">Primary: NVT</a>
+        <a href="https://www.perplexity.ai/finance/MOD" class="source-tag source-primary" target="_blank">Primary: MOD</a>
+        <a href="https://www.perplexity.ai/finance/EMR" class="source-tag source-primary" target="_blank">Primary: EMR</a>
+        <span class="source-tag source-model">NTM Estimates: Computer Model</span>
+      </div>
+    </div>
+
+    <div style="margin-top:16px">
+      <div class="card">
+        <div class="card-title">Comps Valuation Bridge: What Would VRT Trade at Core Peer Multiples?</div>
+        <table class="data-table" style="max-width:600px">
+          <thead>
+            <tr><th>Method</th><th>Multiple Applied</th><th>FY2026E Base</th><th>Implied EV</th><th>Implied Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>EV/EBITDA (core peer median, 17.8x)</td><td>17.8x</td><td>$3,267M EBITDA</td><td>$58.2B</td><td class="negative">~$147</td></tr>
+            <tr><td>EV/EBITDA (high-growth premium, 25x)</td><td>25x</td><td>$3,267M EBITDA</td><td>$81.7B</td><td class="neutral">~$206</td></tr>
+            <tr><td>EV/EBITDA (current multiple maintained, 30x)</td><td>30x</td><td>$3,267M EBITDA</td><td>$98.0B</td><td class="positive">~$248</td></tr>
+            <tr class="highlight-row"><td>P/E at consensus EPS (FY2026 adj. $6.02 × 40x)</td><td>40x</td><td>$6.02 adj. EPS</td><td>—</td><td class="positive">~$241</td></tr>
+          </tbody>
+        </table>
+        <div class="footnote">EV to equity: subtract net debt ~$1.33B; divide by ~392M shares. This analysis shows that VRT currently trades at a significant premium to core peer EV/EBITDA multiples. A re-rating to peer multiples would imply downside; premium is only justified if VRT sustains its above-peer growth differential.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 7A: PRECEDENT TRANSACTIONS -->
+<section id="prec">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">07A</span>
+      <h2 class="section-title">Precedent Transactions</h2>
+      <span class="section-tag">M&A Context</span>
+    </div>
+
+    <div class="prec-note">
+      Precedent transactions are presented as a standalone panel for context, separate from trading comps. Transaction multiples reflect conditions at time of deal; they do not directly imply current public market value. Sources: SEC filings, company press releases, Reuters, PitchBook.
+    </div>
+
+    <div class="card">
+      <div class="card-title">Selected Precedent Transactions — Data Center Power / Thermal Infrastructure (2020–2026)</div>
+      <div style="overflow-x:auto">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Target</th>
+            <th>Acquirer</th>
+            <th>Business Focus</th>
+            <th>Deal Value</th>
+            <th>Multiple</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Nov 2025</td>
+            <td>PurgeRite</td>
+            <td>Vertiv (VRT)</td>
+            <td>DC fluid mgt, liquid cooling maintenance</td>
+            <td>~$1.0–1.25B</td>
+            <td class="accent-col">~10x 2026E EBITDA (w/ synergies)</td>
+            <td style="text-align:right;font-size:11px"><a href="https://www.sec.gov/Archives/edgar/data/1674101/000119312525261623/d10924dex991.htm" style="color:var(--accent2)" target="_blank">VRT 8-K (Primary)</a></td>
+          </tr>
+          <tr>
+            <td>Apr 2026</td>
+            <td>Keydak &amp; TES</td>
+            <td>Legrand</td>
+            <td>DC electrical/digital infrastructure</td>
+            <td>~€200M combined rev. basis</td>
+            <td class="muted">Not disclosed</td>
+            <td style="text-align:right;font-size:11px"><a href="https://finance.yahoo.com/markets/stocks/articles/legrand-deepens-data-center-focus-021412584.html" style="color:var(--accent2)" target="_blank">Yahoo Finance (Secondary)</a></td>
+          </tr>
+          <tr>
+            <td>~2024</td>
+            <td>Motivair (cooling)</td>
+            <td>Schneider Electric</td>
+            <td>Liquid / direct-to-chip cooling for AI DCs</td>
+            <td>Not disclosed</td>
+            <td class="muted">Undisclosed</td>
+            <td style="text-align:right;font-size:11px"><a href="https://electricaltrends.com/2025/08/10/nvent-schneider-legrand-earnings-reports-data-centers/" style="color:var(--accent2)" target="_blank">Electrical Trends (Secondary)</a></td>
+          </tr>
+          <tr>
+            <td>~2024</td>
+            <td>EPG (Precision Cooling)</td>
+            <td>nVent Electric</td>
+            <td>Precision cooling for high-density IT</td>
+            <td>Not publicly disclosed</td>
+            <td class="muted">Undisclosed</td>
+            <td style="text-align:right;font-size:11px">nVent earnings (Secondary)</td>
+          </tr>
+          <tr>
+            <td>Sept 2024</td>
+            <td>LiquidStack (follow-on)</td>
+            <td>Venture investors</td>
+            <td>Immersion cooling, direct-to-chip</td>
+            <td>$20M Series B follow-on</td>
+            <td class="muted">Private; no EV/EBITDA</td>
+            <td style="text-align:right;font-size:11px"><a href="https://cashmere.io/v/mDzCh8" style="color:var(--accent2)" target="_blank">CB Insights (Premium)</a></td>
+          </tr>
+          <tr>
+            <td>2020</td>
+            <td>Vertiv (Emerson NP)</td>
+            <td>GS Acquisition (SPAC)</td>
+            <td>Full DC power/cooling platform</td>
+            <td>~$5B enterprise value at SPAC</td>
+            <td class="muted">~11x LTM EBITDA at IPO</td>
+            <td style="text-align:right;font-size:11px"><a href="https://cashmere.io/v/4VQJ1J" style="color:var(--accent2)" target="_blank">PitchBook Profile (Premium)</a></td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="footnote">
+        Key observation: VRT's own acquisition of PurgeRite at ~10x EBITDA (with synergies) supports the view that the services subsector commands premium multiples in this environment. At VRT's current trading multiple (~30x NTM EBITDA), the public market is pricing in both secular growth and a scarcity premium. Precedent transaction multiples for smaller assets (10–15x EBITDA) are materially lower than VRT's current public market pricing.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 8: SCENARIO ANALYSIS -->
+<section id="scenarios">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 class="section-title">Scenario Analysis</h2>
+      <span class="section-tag">3 Scenarios · Probability-Weighted</span>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-title">Scenario Assumptions &amp; Price Targets</div>
+          <div class="scenario-bar">
+            <!-- BULL -->
+            <div class="scen-row">
+              <div>
+                <div class="scen-name" style="color:var(--green2)">BULL (25%)</div>
+                <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">AI capex accelerates</div>
+              </div>
+              <div class="scen-track"><div class="scen-fill" style="width:100%;background:var(--green2)"></div></div>
+              <div class="scen-price" style="color:var(--green2)">$333</div>
+              <div class="scen-return" style="color:var(--green2)">+18.5%</div>
+            </div>
+            <!-- BASE -->
+            <div class="scen-row">
+              <div>
+                <div class="scen-name" style="color:var(--accent2)">BASE (50%)</div>
+                <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">Consensus execution</div>
+              </div>
+              <div class="scen-track"><div class="scen-fill" style="width:67%;background:var(--accent)"></div></div>
+              <div class="scen-price" style="color:var(--amber2)">$208</div>
+              <div class="scen-return" style="color:var(--amber2)">−26.0%</div>
+            </div>
+            <!-- BEAR -->
+            <div class="scen-row">
+              <div>
+                <div class="scen-name" style="color:var(--red2)">BEAR (25%)</div>
+                <div style="font-size:10px;color:var(--text3);font-family:var(--mono)">AI capex deceleration</div>
+              </div>
+              <div class="scen-track"><div class="scen-fill" style="width:41%;background:var(--red)"></div></div>
+              <div class="scen-price" style="color:var(--red2)">$115</div>
+              <div class="scen-return" style="color:var(--red2)">−59.1%</div>
+            </div>
+          </div>
+          <div style="margin-top:20px;padding:16px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius)">
+            <div style="font-size:11px;font-family:var(--mono);color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px">Probability-Weighted Target</div>
+            <div style="font-size:28px;font-weight:700;font-family:var(--mono);color:var(--red2)">$214</div>
+            <div style="font-size:12px;font-family:var(--mono);color:var(--text3)">= 0.25×$333 + 0.50×$208 + 0.25×$115</div>
+            <div style="font-size:12px;font-family:var(--mono);color:var(--text2);margin-top:4px">Implied downside: ~−23.8% from $281</div>
+          </div>
+          <div class="footnote">
+            Price targets are Computer-model outputs based on DCF and comps, not primary-source facts. Weights are analyst assumptions. The PW target of $214 vs. current $281 implies ~24% downside under probability-weighted outcomes, supporting a HOLD/REDUCE stance. A BUY would require evidence of a structural FCF re-rating above current consensus estimates.
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">Scenario Detail</div>
+          <div style="margin-bottom:16px">
+            <div style="font-size:12px;font-weight:600;color:var(--green2);margin-bottom:6px">🐂 BULL CASE ($333, 25% prob.) — DCF primary, comps secondary</div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.6">
+              AI capex accelerates beyond 2026 guidance (hyperscalers execute $600B+ capex); liquid cooling adoption reaches 40%+ by 2027; VRT captures expanded data center thermal management share. Revenue grows 35%+ in FY2026 and 28%+ in FY2027, with adj. EBITDA margins expanding to 27–28% by FY2028. Bull FCFs ~$3.0B–$6.4B FY26–FY30 (~25% above base). WACC = 8.0%, TGR = 4.0%.
+            </div>
+          </div>
+          <div style="margin-bottom:16px">
+            <div style="font-size:12px;font-weight:600;color:var(--accent2);margin-bottom:6px">📊 BASE CASE ($208, 50% prob.) — DCF weighted 60%, comps 40%</div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.6">
+              VRT executes its FY2026 guidance (~$13.5B revenue, EPS $6.02 adj.). Hyperscaler capex intentions materialize at 70–80% of stated levels. Margins expand 200bps to ~22.5% adj. operating margin as guided. Services mix holds at ~19–21%. Book-to-bill moderates to 1.5–2.0x through 2026. WACC = 8.6%, TGR = 3.5%.
+            </div>
+          </div>
+          <div>
+            <div style="font-size:12px;font-weight:600;color:var(--red2);margin-bottom:6px">🐻 BEAR CASE ($115, 25% prob.) — DCF primary + comps re-rating</div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.6">
+              AI capex cycle decelerates or defers (macro recession, regulatory action, or technology substitution). Hyperscaler spending cut 25–35% from guidance. VRT revenue growth slows to 10–15% in FY2026 (vs. 28% guided); bear FCFs ~$1.7B–$3.5B FY26–FY30 (~30% below base). Market re-rates to 15x NTM EBITDA on cyclicality concerns. WACC = 9.5%, TGR = 2.5%.
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <div class="card-title">Scenario Revenue &amp; EBITDA Comparison (FY2026E)</div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Metric</th><th style="color:var(--red2)">Bear</th><th style="color:var(--accent2)">Base</th><th style="color:var(--green2)">Bull</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Revenue ($B)</td><td class="negative">$11.4</td><td>$13.5</td><td class="positive">$15.5</td></tr>
+              <tr><td>Rev. Growth</td><td class="negative">+12%</td><td class="accent-col">+32%</td><td class="positive">+52%</td></tr>
+              <tr><td>Adj. EBITDA Margin</td><td class="negative">~19%</td><td>~23%</td><td class="positive">~25%</td></tr>
+              <tr><td>FCF ($B)</td><td class="negative">~$1.6</td><td>~$2.4</td><td class="positive">~$3.2</td></tr>
+              <tr><td>EV/EBITDA Multiple</td><td class="negative">15–18x</td><td>25–30x</td><td class="positive">33–38x</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-title">Scenario Return Distribution</div>
+      <div class="chart-wrap">
+        <canvas id="scenarioChart"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: CATALYST TIMELINE -->
+<section id="catalysts">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 class="section-title">Catalyst Timeline</h2>
+      <span class="section-tag">Next 12–18 Months</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--amber2)"></div>
+          <div class="timeline-date">Q2 2026 (Late April / Early May 2026)</div>
+          <div class="timeline-event">Q1 2026 Earnings Release</div>
+          <div class="timeline-desc">
+            Mgmt guided Q1 2026 adj. EPS ~$0.98 (+53% YoY) and ~$2.6B revenue (+22% organic). First readthrough on whether FY2026 guidance of $6.02 adj. EPS and ~$13.5B revenue remains achievable. Key: margin progression (guided 19% adj. op. margin in Q1), Americas growth trajectory, tariff impact.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--accent2)"></div>
+          <div class="timeline-date">May 2026</div>
+          <div class="timeline-event">VRT Investor Conference (Announced Q4 '25 Call)</div>
+          <div class="timeline-desc">
+            CEO Albertazzi specifically mentioned an investor conference in May 2026. Likely to provide detail on power density content per rack, liquid cooling pipeline, and medium-term margin trajectory. Watch for any bookings/backlog transparency update.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--green2)"></div>
+          <div class="timeline-date">Ongoing 2026</div>
+          <div class="timeline-event">Hyperscaler Capex Execution vs. Guidance</div>
+          <div class="timeline-desc">
+            Each quarterly earnings call from Amazon, Microsoft, Alphabet, and Meta will update capex execution. Gap between stated guidance (~$600–640B) and actual spend is the primary demand risk variable. Watch Q1–Q2 2026 calls closely.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--purple)"></div>
+          <div class="timeline-date">H2 2026</div>
+          <div class="timeline-event">EMEA Market Recovery</div>
+          <div class="timeline-desc">
+            Management guided EMEA to return to sales growth in H2 2026 after (-2%) organic in FY2025 and anticipated continued weakness in Q1 2026. EMEA reacceleration would de-risk geographic concentration in Americas (~62% of FY2025 revenue).
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--amber2)"></div>
+          <div class="timeline-date">2026 Ongoing</div>
+          <div class="timeline-event">Tariff &amp; Supply Chain Resolution</div>
+          <div class="timeline-desc">
+            Management stated: "On an exit rate basis, we expect to have materially offset unfavorable margin impact from tariffs as of Q1 2026." Execution of pricing actions, supplier cooperation, and domestic supply chain resilience are monitoring items throughout the year.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--green2)"></div>
+          <div class="timeline-date">2026–2027</div>
+          <div class="timeline-event">OneCore / SmartRow Commercial Scaling</div>
+          <div class="timeline-desc">
+            Vertiv's prefabricated converged DC solutions (OneCore, SmartRow) are in early commercial deployment with Hut 8 and Compass Datacenters. Broader adoption by hyperscalers and large colocation operators would expand TAM and improve margin mix via system-level orders.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--accent2)"></div>
+          <div class="timeline-date">FY2027E</div>
+          <div class="timeline-event">Consensus Estimates $16.9B Revenue</div>
+          <div class="timeline-desc">
+            Consensus builds FY2027E revenue to ~$16.9B (23.6% growth) and adj. EPS to $9.23. These estimates imply continued but decelerating growth. Any revision higher/lower relative to these benchmarks will be a key re-rating catalyst.
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot" style="background:var(--red2)"></div>
+          <div class="timeline-date">Watch Continuously</div>
+          <div class="timeline-event">Orders / Backlog Disclosure Policy Change</div>
+          <div class="timeline-desc">
+            VRT discontinued quarterly orders/backlog reporting starting with Q4 2025, citing "excessive volatility." This reduces transparency. Any supplemental backlog disclosure at investor days or 10-K filings should be monitored.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 10: RISK MATRIX -->
+<section id="risks">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 class="section-title">Risk Matrix &amp; Bear Arguments</h2>
+      <span class="section-tag">Stress Test</span>
+    </div>
+
+    <div class="insight-box" style="margin-bottom:20px">
+      <div class="insight-label">Thesis vs. Consensus — Where We Differ</div>
+      <div class="insight-text">
+        The consensus sell-side frame is: "AI demand is strong, backlog de-risks near-term estimates, multiple expansion ahead." Our independent reading adds nuance: (1) the $15B backlog, while impressive, was driven heavily by a single quarter's order intake (Q4 2025 ~$8B), creating potential lumpiness risk; (2) the discontinuation of quarterly backlog reporting reduces transparency precisely when it becomes most critical; (3) at current prices ($281), the DCF base-case intrinsic value ($208/share) implies ~−26% downside — the market is pricing in a scenario materially above our base-case, requiring near-bull execution to justify current valuation.
+      </div>
+    </div>
+
+    <div class="risk-matrix">
+      <div class="risk-row">
+        <div class="risk-header">
+          <div class="risk-title">1. AI Capex Deceleration / Deferral</div>
+          <div class="risk-badges">
+            <span class="risk-prob prob-med">Probability: MEDIUM (30–35%)</span>
+            <span class="risk-impact">Impact: VERY HIGH</span>
+          </div>
+        </div>
+        <div class="risk-desc">
+          Hyperscaler capex intentions are not contractually committed to VRT and can be revised. Macro recession, AI ROI disappointment, regulatory overhang (energy constraints), or technological disruption (smaller, more efficient models) could reduce demand. This is the primary binary risk. The pattern of AI capex revision is already visible — Microsoft disclosed an $80B Azure backlog it cannot fulfill due to power constraints, but separately acknowledged pausing or delaying some data center projects in early 2026.
+        </div>
+        <div class="risk-quantify">▸ Bear impact: VRT revenue miss of $2–3B vs. FY2026 guidance; valuation reset to $115 (−59%) under bear DCF scenario.</div>
+        <div class="source-row"><span class="source-tag source-secondary">Secondary: Futurum Group AI Capex Report</span></div>
+      </div>
+
+      <div class="risk-row">
+        <div class="risk-header">
+          <div class="risk-title">2. Multiple Compression / Re-Rating to Industrial Cyclical</div>
+          <div class="risk-badges">
+            <span class="risk-prob prob-med">Probability: MEDIUM (25–30%)</span>
+            <span class="risk-impact">Impact: HIGH</span>
+          </div>
+        </div>
+        <div class="risk-desc">
+          VRT currently trades at ~30x NTM EBITDA vs. core industrial peers at 15–22x. This premium is justified only if VRT sustains hyper-growth (+30%+ revenue). Any deceleration in orders or backlog growth could trigger a compression toward peer multiples. Growth-adjusted (PEG on EBITDA basis), VRT is not overpriced at current growth assumptions — but multiple compression does not require growth to end, only for expectations to normalize.
+        </div>
+        <div class="risk-quantify">▸ Valuation impact: compression to 20x NTM EBITDA on $3.3B FY2026E base → implied price ~$158 (−44%).</div>
+        <div class="source-row"><span class="source-tag source-model">Computer Analysis vs. Peer Ratios</span></div>
+      </div>
+
+      <div class="risk-row">
+        <div class="risk-header">
+          <div class="risk-title">3. Competitive Pricing Pressure and Market Share Risk</div>
+          <div class="risk-badges">
+            <span class="risk-prob prob-low">Probability: LOW-MEDIUM (20–25%)</span>
+            <span class="risk-impact">Impact: MEDIUM</span>
+          </div>
+        </div>
+        <div class="risk-desc">
+          Schneider Electric is investing $700M through 2027 in North America, has signed $2.3B in data center contracts, and acquired Motivair for liquid cooling. nVent acquired EPG for precision cooling. Startups (JetCool, LiquidStack, ZutaCore) are attracting venture capital. While VRT's integrated portfolio is a competitive advantage, the liquid cooling segment does not have the same barriers as its core UPS/power segment. Price competition in a supply-constrained market is currently limited but could emerge as supply chains normalize.
+        </div>
+        <div class="risk-quantify">▸ Margin impact: 100–200bps gross margin compression in a normalized competitive environment → reduces FCF by ~$200–400M annually at scale.</div>
+        <div class="source-row">
+          <a href="https://cashmere.io/v/mDzCh8" class="source-tag source-premium" target="_blank">Premium: CB Insights AI DC Value Chain</a>
+          <span class="source-tag source-secondary">Schneider Q2 2025 Earnings / Reuters</span>
+        </div>
+      </div>
+
+      <div class="risk-row">
+        <div class="risk-header">
+          <div class="risk-title">4. Execution Risk / Supply Chain &amp; Tariff Exposure</div>
+          <div class="risk-badges">
+            <span class="risk-prob prob-med">Probability: MEDIUM (25%)</span>
+            <span class="risk-impact">Impact: MEDIUM</span>
+          </div>
+        </div>
+        <div class="risk-desc">
+          VRT is stepping up capex from 2–3% to 3–4% of sales in 2026 (~$460M), adding manufacturing capacity rapidly. Supply chain scale-up errors, component shortages, or tariff escalation (management acknowledged tariff headwind in Q1 2026 guidance) could delay deliveries from the $15B backlog. Advanced payments from customers provide some downside cushion, but execution of a 28% revenue growth year requires flawless operational scaling.
+        </div>
+        <div class="risk-quantify">▸ Impact: delivery delays could cause $500M–$1B revenue deferral and ~$0.30–$0.60 EPS miss, with stock price reaction of -15% to -25%.</div>
+        <div class="source-row"><span class="source-tag source-primary">Primary: Q4 2025 Earnings Transcript</span></div>
+      </div>
+
+      <div class="risk-row">
+        <div class="risk-header">
+          <div class="risk-title">5. Backlog Quality and Definition Risk</div>
+          <div class="risk-badges">
+            <span class="risk-prob prob-low">Probability: LOW (15%)</span>
+            <span class="risk-impact">Impact: HIGH</span>
+          </div>
+        </div>
+        <div class="risk-desc">
+          The $15B backlog was formed substantially in a single quarter (Q4 2025) driven by a small number of large orders. Management noted "the shape of our backlog is not very different from what we saw a year ago, yet it is more elongated into the 12- to 18-month window." If customers exercise cancellation rights, request delivery delays, or have financial difficulties, backlog could be revised downward. VRT's discontinuation of quarterly backlog reporting reduces the ability to monitor this risk in real time.
+        </div>
+        <div class="risk-quantify">▸ If 20% of backlog is revised: ~$3B reduction; implied revenue guidance for FY2026 could be cut by $1–1.5B.</div>
+        <div class="source-row"><span class="source-tag source-primary">Primary: Q4 2025 Earnings Transcript</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 11: METHODOLOGY / SOURCE APPENDIX -->
+<section id="appendix">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <h2 class="section-title">Methodology &amp; Source Appendix</h2>
+      <span class="section-tag">Citation Transparency</span>
+    </div>
+
+    <div class="appendix-grid">
+      <div class="appendix-card">
+        <div class="appendix-category">🔵 Primary Sources (SEC filings, Earnings, Press Releases)</div>
+        <div class="appendix-item">
+          <div class="appendix-claim">FY2021–FY2025 income statement, balance sheet, cash flow</div>
+          <div class="appendix-source"><a href="https://www.perplexity.ai/finance/VRT/financials" target="_blank">VRT 10-K via Perplexity Finance</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Revenue by segment (Americas/EMEA/APAC, Products/Services & Spares, backlog by geography)</div>
+          <div class="appendix-source"><a href="https://www.perplexity.ai/finance/VRT/financials" target="_blank">VRT Segments via Perplexity Finance</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Q4 2025 earnings call: backlog $15B, book-to-bill ~2.9x, orders +252% YoY, FY2026 guidance $6.02 adj. EPS</div>
+          <div class="appendix-source"><a href="https://investors.vertiv.com" target="_blank">VRT Q4 2025 Press Release</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">PurgeRite acquisition: ~$1.0B at ~10x 2026E EBITDA (with synergies)</div>
+          <div class="appendix-source"><a href="https://www.sec.gov/Archives/edgar/data/1674101/000119312525261623/d10924dex991.htm" target="_blank">VRT 8-K (SEC.gov)</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Consensus analyst estimates FY2026–2028 (EPS, Revenue, EBITDA)</div>
+          <div class="appendix-source"><a href="https://www.perplexity.ai/finance/VRT/analysis" target="_blank">Perplexity Finance Estimates</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Peer EV/EBITDA, P/E, EBITDA margins (ETN, NVT, MOD, EMR, ROP)</div>
+          <div class="appendix-source"><a href="https://www.perplexity.ai/finance/ETN" target="_blank">Perplexity Finance Ratios</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">VRT FY2026 capex guidance: 3–4% of sales</div>
+          <div class="appendix-source"><a href="https://investors.vertiv.com" target="_blank">Q4 2025 Earnings Transcript</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Lifecycle services orders growth: +25%+ YoY in Q4 2025</div>
+          <div class="appendix-source"><a href="https://investors.vertiv.com" target="_blank">Q4 2025 Earnings Transcript</a></div>
+        </div>
+      </div>
+
+      <div class="appendix-card">
+        <div class="appendix-category">🟣 Premium Sources (Statista, CB Insights, PitchBook)</div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Global green data center market $53.9B (2023) → $187B+ (2030E)</div>
+          <div class="appendix-source"><a href="https://cashmere.io/v/Lpf7tK" target="_blank">Statista / GMI</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">AI DC value chain: liquid cooling adoption 38% by 2026 (from 20% in 2024)</div>
+          <div class="appendix-source"><a href="https://cashmere.io/v/mDzCh8" target="_blank">CB Insights AI DC Report</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">LiquidStack $20M Series B follow-on (Sept 2024); Coolgradient seed funding</div>
+          <div class="appendix-source"><a href="https://cashmere.io/v/mDzCh8" target="_blank">CB Insights AI DC Report</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">VRT company profile: founded 1965, 34,000 employees, formerly PE-backed (KKR)</div>
+          <div class="appendix-source"><a href="https://cashmere.io/v/4VQJ1J" target="_blank">PitchBook Company Profile</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">AI data center cooling technology adoption survey (containment, liquid, 2025)</div>
+          <div class="appendix-source"><a href="https://cashmere.io/v/QSFVk3" target="_blank">Statista / Turner & Townsend</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Schneider Electric growth strategy and data center EcoStruxure liquid cooling</div>
+          <div class="appendix-source"><a href="https://cashmere.io/v/iu6RgE" target="_blank">CB Insights Schneider Profile</a></div>
+        </div>
+      </div>
+
+      <div class="appendix-card">
+        <div class="appendix-category">🟡 Secondary Sources (labeled; not primary)</div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Hyperscaler capex totals: Big Four ~$600–640B 2026E</div>
+          <div class="appendix-source"><a href="https://datacenterrichness.substack.com/p/hyperscalers-plan-630-billion-in" target="_blank">DC Richness Substack</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">AI rack cost $3.9M in 2025 (vs. $500K traditional); Blackwell 250–900kW/rack</div>
+          <div class="appendix-source"><a href="https://introl.com/blog/high-density-racks-100kw-ai-data-center-ocp-2025" target="_blank">Introl / OCP</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">100+ kW/rack evolution in data centers</div>
+          <div class="appendix-source"><a href="https://www.ramboll.com/en-us/insights/decarbonise-for-net-zero/100-kw-per-rack-data-centers-evolution-power-density" target="_blank">Ramboll Engineering</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">VRT backlog described as "legally binding purchase orders" with advance payments</div>
+          <div class="appendix-source"><a href="https://www.aol.com/articles/vertiv-ceo-liquid-cooling-capacity-115024456.html" target="_blank">AOL/247WallSt</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Schneider signed $2.3B in US data center contracts (Nov 2025)</div>
+          <div class="appendix-source"><a href="https://www.reuters.com/legal/transactional/schneider-electric-seals-23-billion-us-data-centre-deals-power-ai-boom-2025-11-19/" target="_blank">Reuters</a></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">nVent, Schneider, Legrand Q2 2025 earnings DC commentary</div>
+          <div class="appendix-source"><a href="https://electricaltrends.com/2025/08/10/nvent-schneider-legrand-earnings-reports-data-centers/" target="_blank">Electrical Trends</a></div>
+        </div>
+      </div>
+
+      <div class="appendix-card">
+        <div class="appendix-category">🟠 Computer Model / Triangulated Estimates</div>
+        <div class="appendix-item">
+          <div class="appendix-claim">FY2026–2029 revenue, EBITDA, FCF projections (beyond mgmt guidance and consensus)</div>
+          <div class="appendix-source"><span style="color:var(--amber2)">Computer Model</span></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">DCF intrinsic value ($208 base, range $115–$333); WACC inputs</div>
+          <div class="appendix-source"><span style="color:var(--amber2)">Computer DCF / AlphaSpread inputs</span></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Scenario probability weights (Bull 25%, Base 50%, Bear 25%)</div>
+          <div class="appendix-source"><span style="color:var(--amber2)">Analyst Judgment</span></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">Competitive defensibility ratings ("High/Medium/Emerging")</div>
+          <div class="appendix-source"><span style="color:var(--amber2)">Computer Analysis</span></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">TAM chart illustrations (illustrative growth trajectory; not exact model)</div>
+          <div class="appendix-source"><span style="color:var(--amber2)">Computer Model + Statista basis</span></div>
+        </div>
+        <div class="appendix-item">
+          <div class="appendix-claim">NTM revenue growth estimates for peer comparison table</div>
+          <div class="appendix-source"><span style="color:var(--amber2)">Computer Estimates / Consensus Proxy</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer container">
+  <div class="disclaimer-text">
+    DISCLAIMER: This analysis is produced by an AI-assisted research process for informational and educational purposes only. It does not constitute investment advice, a solicitation to buy or sell securities, or a recommendation to any specific investor. All financial projections beyond disclosed guidance are model estimates, clearly labeled as such. Past performance and disclosed backlog do not guarantee future results. The user should conduct their own independent research and consult with a registered investment advisor before making investment decisions. Market-sensitive inputs (share price, beta, risk-free rate, peer multiples) are timestamped to April 8, 2026, 6:39 PM CDT and may change materially. This analysis was generated using: Perplexity Finance (primary financial data), Statista, CB Insights, and PitchBook (premium data), company SEC filings (primary), and web research (secondary).
+  </div>
+</div>
+
+<script>
+// ===== CHART: TAM =====
+(function(){
+  const ctx = document.getElementById('tamChart');
+  if(!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['2022','2023','2024E','2025E','2026E','2027E','2028E','2029E','2030E'],
+      datasets: [{
+        label: 'Green DC Market ($B)',
+        data: [35, 54, 68, 87, 110, 132, 155, 172, 187],
+        backgroundColor: 'rgba(59,130,246,0.25)',
+        borderColor: 'rgba(59,130,246,0.8)',
+        borderWidth: 1,
+        borderRadius: 4,
+      },{
+        label: 'VRT Revenue ($B, actual + est.)',
+        data: [5.7, 6.9, 8.0, 10.2, 13.5, 16.9, 19.6, null, null],
+        backgroundColor: 'rgba(16,185,129,0.3)',
+        borderColor: 'rgba(16,185,129,0.8)',
+        borderWidth: 2,
+        borderRadius: 4,
+        type: 'bar',
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { labels: { color: '#9aa3b8', font: { family: 'IBM Plex Mono', size: 11 }, boxWidth: 12 } }, tooltip: { backgroundColor: '#1d2330', titleColor: '#e8ecf4', bodyColor: '#9aa3b8' } },
+      scales: {
+        x: { ticks: { color: '#6b7592', font: { family: 'IBM Plex Mono', size: 11 } }, grid: { color: '#1d2330' } },
+        y: { ticks: { color: '#6b7592', font: { family: 'IBM Plex Mono', size: 11 }, callback: v => '$'+v+'B' }, grid: { color: 'rgba(255,255,255,0.05)' } }
+      }
+    }
+  });
+})();
+
+// ===== CHART: POWER DENSITY =====
+(function(){
+  const ctx = document.getElementById('densityChart');
+  if(!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Legacy\n(2015–2020)', 'Standard\n(2021–2023)', 'AI GPU\n(2024–2025)', 'Blackwell\n(2026–2027E)', 'Next-Gen\n(2028E+)'],
+      datasets: [{
+        label: 'Typical kW per Rack',
+        data: [8, 15, 65, 350, 600],
+        backgroundColor: ['rgba(107,117,146,0.4)','rgba(59,130,246,0.3)','rgba(59,130,246,0.55)','rgba(16,185,129,0.5)','rgba(16,185,129,0.7)'],
+        borderColor: ['rgba(107,117,146,0.8)','rgba(59,130,246,0.8)','rgba(59,130,246,1)','rgba(16,185,129,0.8)','rgba(16,185,129,1)'],
+        borderWidth: 1, borderRadius: 4,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: '#1d2330', titleColor: '#e8ecf4', bodyColor: '#9aa3b8', callbacks: { label: ctx => ' ~' + ctx.parsed.y + ' kW/rack' } } },
+      scales: {
+        x: { ticks: { color: '#6b7592', font: { family: 'IBM Plex Mono', size: 10 } }, grid: { display: false } },
+        y: { ticks: { color: '#6b7592', font: { family: 'IBM Plex Mono', size: 11 }, callback: v => v + ' kW' }, grid: { color: 'rgba(255,255,255,0.05)' }, type: 'logarithmic' }
+      }
+    }
+  });
+})();
+
+// ===== SCENARIO CHART =====
+(function(){
+  const ctx = document.getElementById('scenarioChart');
+  if(!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Bear (25%)\n$115', 'Current\n$281', 'Base (50%)\n$208', 'Prob-Weighted\n$214', 'Bull (25%)\n$333'],
+      datasets: [{
+        label: 'Price Target',
+        data: [115, 281, 208, 214, 333],
+        backgroundColor: ['rgba(239,68,68,0.35)','rgba(107,117,146,0.5)','rgba(59,130,246,0.35)','rgba(245,158,11,0.5)','rgba(16,185,129,0.35)'],
+        borderColor: ['rgba(239,68,68,0.9)','rgba(107,117,146,0.8)','rgba(59,130,246,0.9)','rgba(245,158,11,0.9)','rgba(16,185,129,0.9)'],
+        borderWidth: 2, borderRadius: 6,
+      }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false, indexAxis: 'y',
+      plugins: { legend: { display: false }, tooltip: { backgroundColor: '#1d2330', titleColor: '#e8ecf4', bodyColor: '#9aa3b8', callbacks: { label: ctx => ' $' + ctx.parsed.x + '/share' } },
+        datalabels: { display: true, color: '#e8ecf4', anchor: 'end', align: 'right', font: { family: 'IBM Plex Mono', size: 12, weight: 'bold' }, formatter: v => '$' + v }
+      },
+      scales: {
+        x: { ticks: { color: '#6b7592', font: { family: 'IBM Plex Mono', size: 11 }, callback: v => '$' + v }, grid: { color: 'rgba(255,255,255,0.05)' }, min: 0, max: 400 },
+        y: { ticks: { color: '#9aa3b8', font: { family: 'IBM Plex Mono', size: 10 } }, grid: { display: false } }
+      }
+    },
+    plugins: [ChartDataLabels]
+  });
+})();
+
+// ===== DCF INTERACTIVE =====
+function calcDCF(wacc, tgr) {
+  // Base case FCFs ($M) for FY2026-2030 (5-year explicit period)
+  const fcfs = [2440, 3090, 3890, 4520, 5100]; // model estimates
+  const terminalFCF = fcfs[4] * (1 + tgr/100);
+  const tv = terminalFCF / ((wacc/100) - (tgr/100));
+  let pv = 0;
+  for (let i = 0; i < fcfs.length; i++) {
+    pv += fcfs[i] / Math.pow(1 + wacc/100, i+1);
+  }
+  pv += tv / Math.pow(1 + wacc/100, 5);
+  const ev = pv / 1e3; // in billions
+  const netDebt = 1.33; // $1.33B
+  const shares = 0.392; // 392M shares in billions
+  const equity = ev - netDebt;
+  const pricePerShare = (equity * 1e3) / 392; // equity in $M / 392M shares
+  return { ev: ev.toFixed(1), pricePerShare: Math.round(pricePerShare), equity: equity.toFixed(1) };
+}
+
+function buildSensTable() {
+  const waccs = [7.0, 7.5, 8.0, 8.6, 9.0, 9.5, 10.0, 10.5, 11.0];
+  const tgrs = [2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0];
+  const tbody = document.getElementById('sens-tbody');
+  if(!tbody) return;
+  tbody.innerHTML = '';
+  waccs.forEach(w => {
+    const tr = document.createElement('tr');
+    let rowHtml = `<td class="row-header">${w.toFixed(1)}%</td>`;
+    tgrs.forEach(t => {
+      if (w <= t) { rowHtml += `<td class="muted" style="font-size:11px">—</td>`; return; }
+      const res = calcDCF(w, t);
+      const v = res.pricePerShare;
+      let cls = '';
+      const isBase = (Math.abs(w - 8.6) < 0.1 && Math.abs(t - 3.5) < 0.1);
+      if (isBase) cls = 'sens-cell-base';
+      else if (v >= 320) cls = 'sens-cell-high';
+      else if (v >= 250) cls = 'sens-cell-mid';
+      else cls = 'sens-cell-low';
+      rowHtml += `<td class="${cls}">$${v}</td>`;
+    });
+    tr.innerHTML = rowHtml;
+    tbody.appendChild(tr);
+  });
+}
+
+function updateDCF() {
+  const wacc = parseFloat(document.getElementById('wacc-slider').value);
+  const tgr = parseFloat(document.getElementById('tgr-slider').value);
+  document.getElementById('wacc-val').textContent = wacc.toFixed(1) + '%';
+  document.getElementById('tgr-val').textContent = tgr.toFixed(1) + '%';
+  const res = calcDCF(wacc, tgr);
+  const price = res.pricePerShare;
+  const ret = (((price - 281.03) / 281.03) * 100).toFixed(1);
+  document.getElementById('dcf-iv').textContent = '$' + price;
+  document.getElementById('dcf-ev').textContent = '$' + res.ev + 'B';
+  const retEl = document.getElementById('dcf-return');
+  retEl.textContent = (ret >= 0 ? '+' : '') + ret + '%';
+  retEl.className = 'dcf-out-val ' + (ret >= 0 ? 'kpi-green' : 'kpi-red');
+  const vsEl = document.getElementById('dcf-vs');
+  if (price >= 280) { vsEl.textContent = 'OVERVALUED'; vsEl.style.color = 'var(--red2)'; }
+  else if (price >= 230) { vsEl.textContent = 'NEAR FAIR VALUE'; vsEl.style.color = 'var(--amber2)'; }
+  else { vsEl.textContent = 'DOWNSIDE'; vsEl.style.color = 'var(--red2)'; }
+}
+
+document.getElementById('wacc-slider').addEventListener('input', updateDCF);
+document.getElementById('tgr-slider').addEventListener('input', updateDCF);
+updateDCF();
+buildSensTable();
+</script>
+<script data-pplx-inline-edit>
+(function(){
+  if(window===window.top)return;
+  function inlineAll(orig,clone){
+    if(orig.nodeType!==1)return;
+    try{
+      var cs=getComputedStyle(orig);
+      var t='';
+      for(var i=0;i<cs.length;i++){t+=cs[i]+':'+cs.getPropertyValue(cs[i])+';';}
+      clone.style.cssText=t;
+    }catch(e){}
+    var oc=orig.children,cc=clone.children;
+    for(var j=0;j<oc.length&&j<cc.length;j++){inlineAll(oc[j],cc[j]);}
+  }
+  function stripExternal(clone){
+    var imgs=clone.querySelectorAll('img');
+    for(var i=0;i<imgs.length;i++){
+      var s=imgs[i].getAttribute('src');
+      if(s&&!s.startsWith('data:'))imgs[i].removeAttribute('src');
+    }
+    var all=clone.querySelectorAll('*');
+    for(var i=0;i<all.length;i++){
+      var st=all[i].style.cssText;
+      if(st&&st.indexOf('url(')>=0){
+        all[i].style.cssText=st.replace(/url\(["']?(?!data:)[^)"']*["']?\)/gi,'none');
+      }
+    }
+  }
+  window.addEventListener('message',function(e){
+    if(!e.data||e.data.type!=='INLINE_EDIT_CAPTURE_REQUEST')return;
+    var scrollX=window.scrollX||window.pageXOffset||0;
+    var scrollY=window.scrollY||window.pageYOffset||0;
+    var w=window.innerWidth,h=window.innerHeight;
+    try{
+      var clone=document.documentElement.cloneNode(true);
+      var rm=clone.querySelectorAll('script,link[rel="stylesheet"],style');
+      for(var i=0;i<rm.length;i++){rm[i].remove();}
+      inlineAll(document.documentElement,clone);
+      stripExternal(clone);
+      var html=new XMLSerializer().serializeToString(clone);
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+w+'" height="'+h+'">'
+        +'<foreignObject width="100%" height="100%">'
+        +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+w+'px;height:'+h+'px;overflow:hidden">'
+        +'<div style="transform:translate(-'+scrollX+'px,-'+scrollY+'px);transform-origin:top left">'
+        +html+'</div></div></foreignObject></svg>';
+      var svgUrl='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      var img=new Image();
+      img.onload=function(){
+        var c=document.createElement('canvas');c.width=w;c.height=h;
+        c.getContext('2d').drawImage(img,0,0);
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:c.toDataURL('image/png'),scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.onerror=function(){
+        window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+      };
+      img.src=svgUrl;
+    }catch(err){
+      window.parent.postMessage({type:'INLINE_EDIT_SCREENSHOT_RESULT',dataUrl:null,scrollX:scrollX,scrollY:scrollY},'*');
+    }
+  });
+})();
+</script></body>
+</html>
